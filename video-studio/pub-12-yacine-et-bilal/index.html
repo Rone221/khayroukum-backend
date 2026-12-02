@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>ALIF ACADEMIE — Yacine et Bilal</title>
+<style>
+@font-face{font-family:Pop;font-weight:600;src:url(f/poppins-latin-600-normal.woff2)}
+@font-face{font-family:Pop;font-weight:700;src:url(f/poppins-latin-700-normal.woff2)}
+@font-face{font-family:Pop;font-weight:800;src:url(f/poppins-latin-800-normal.woff2)}
+@font-face{font-family:Pop;font-weight:900;src:url(f/poppins-latin-900-normal.woff2)}
+@font-face{font-family:Lora;font-weight:700;src:url(f/lora-latin-700-normal.woff2)}
+@font-face{font-family:Lora;font-style:italic;font-weight:700;src:url(f/lora-latin-700-italic.woff2)}
+:root{--gold:#d4a93c;--gold2:#f0d27a;--cream:#f7f1e3;--Y:#f08a24;--B:#2f6b3a}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Pop,sans-serif}
+canvas{position:absolute;inset:0}
+.bub{position:absolute;opacity:0;max-width:820px;padding:30px 40px 32px;border-radius:44px;background:#fffdf7;color:#2a1d10;font-weight:700;font-size:46px;line-height:1.28;box-shadow:0 18px 50px rgba(0,0,0,.35);border:5px solid #2a1d10}
+.bub .who{position:absolute;top:-30px;left:34px;padding:6px 22px;border-radius:999px;color:#fff;font-size:28px;font-weight:800;letter-spacing:3px;border:4px solid #2a1d10}
+.bub .w{display:inline-block;margin-right:12px;opacity:.28;transform:translateY(6px)}
+.bub .w.on{opacity:1;transform:none}
+.bub .w.k{color:#b57a10}
+.bub svg.tail{position:absolute;width:120px;height:110px;overflow:visible}
+.off{position:absolute;left:80px;right:80px;opacity:0;padding:30px 40px;border-radius:30px;background:rgba(20,12,6,.72);color:#fff7e6;font-family:Lora;font-style:italic;font-weight:700;font-size:46px;line-height:1.3;text-align:center;border:2px solid rgba(240,210,122,.7);box-shadow:0 18px 50px rgba(0,0,0,.35)}
+.off .who{display:block;font-family:Pop;font-style:normal;font-size:26px;letter-spacing:4px;color:var(--gold2);margin-bottom:8px}
+.off .w{display:inline-block;margin-right:12px;opacity:.3}
+.off .w.on{opacity:1}
+.chip{position:absolute;opacity:0;padding:16px 30px;border-radius:999px;background:#fff7e6;color:#2a1d10;font-weight:800;font-size:40px;border:4px solid #2a1d10;box-shadow:0 12px 30px rgba(0,0,0,.35);white-space:nowrap}
+.chip.g{background:var(--gold2)}
+#num{position:absolute;left:0;right:0;top:250px;text-align:center;opacity:0}
+#num span{display:inline-block;margin:0 10px;padding:12px 24px;border-radius:24px;background:#fff7e6;border:5px solid #2a1d10;color:#2a1d10;font-weight:900;font-size:84px;box-shadow:0 14px 36px rgba(0,0,0,.35);opacity:0}
+#logoPop{position:absolute;left:340px;top:1500px;width:400px;opacity:0;text-align:center}
+#logoPop .disc{width:260px;height:260px;margin:0 auto;border-radius:50%;background:radial-gradient(circle,#0d5a2b,#073d1b);border:6px solid var(--gold2);box-shadow:0 0 60px rgba(240,210,122,.7);display:flex;align-items:center;justify-content:center}
+#logoPop img{width:220px;height:220px}
+#end{position:absolute;inset:0;opacity:0;text-align:center;color:var(--cream)}
+#end .e{position:absolute;left:0;right:0;opacity:0}
+.wa{display:inline-flex;align-items:center;gap:22px;padding:22px 44px;border-radius:999px;background:#25d366;color:#fff;font-size:64px;font-weight:900;box-shadow:0 16px 44px rgba(37,211,102,.4)}
+.wa svg{width:80px;height:80px}
+.pill{display:inline-block;padding:12px 28px;margin:8px 6px;border-radius:999px;border:2px solid rgba(240,210,122,.85);background:rgba(4,25,12,.6);font-size:38px;font-weight:700}
+#bar{position:absolute;left:0;top:0;height:8px;background:linear-gradient(90deg,var(--gold),var(--gold2));z-index:9}
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="gl" width="1080" height="1920"></canvas>
+  <canvas id="fx" width="1080" height="1920"></canvas>
+  <div id="ui"></div>
+  <div id="logoPop"><div class="disc"><img src="a/logo_white.png"></div></div>
+  <div id="num"><span>78</span><span>145</span><span>09</span><span>09</span></div>
+  <div id="end">
+    <div class="e" id="e1" style="top:170px"><div style="width:300px;height:300px;margin:0 auto;border-radius:50%;background:radial-gradient(circle,#0d5a2b,#073d1b);border:6px solid var(--gold2);box-shadow:0 0 70px rgba(240,210,122,.6);display:flex;align-items:center;justify-content:center"><img src="a/logo_white.png" style="width:250px;height:250px"></div></div>
+    <div class="e" id="e2" style="top:520px;font-family:Lora;font-weight:700;font-size:92px;letter-spacing:4px;text-shadow:0 4px 24px rgba(0,0,0,.6)">ALIF ACADEMIE</div>
+    <div class="e" id="e3" style="top:650px;font-family:Lora;font-style:italic;font-weight:700;font-size:54px;color:var(--gold2);text-shadow:0 4px 20px rgba(0,0,0,.6)">Un oustaze rien que pour votre enfant</div>
+    <div class="e" id="e4" style="top:760px"><span class="pill">À domicile · Dakar</span><span class="pill">En ligne · partout</span><br><span class="pill">Lecture · Coran · Invocations</span></div>
+    <div class="e" id="e5" style="top:1010px"><div class="wa"><svg viewBox="0 0 64 64"><path d="M32 8C18.7 8 8 18.2 8 30.8c0 4.6 1.4 8.8 3.9 12.4L9 56l13.3-3.4c3 1.5 6.3 2.2 9.7 2.2 13.3 0 24-10.2 24-22.8S45.3 8 32 8z" fill="#fff"/><path d="M24 22c1-.6 2.2-.4 2.8.7l2.2 4.4c.4.9.2 1.9-.6 2.5l-1.4 1.1c1.6 3.2 4 5.6 7.2 7.2l1.1-1.4c.6-.8 1.6-1 2.5-.6l4.4 2.2c1.1.6 1.3 1.8.7 2.8-1.6 2.7-4.6 3.8-7.6 2.6-6.4-2.6-11.4-7.6-14-14-1.2-3 0-6 2.7-7.5z" fill="#25d366"/></svg>+221 78 145 09 09</div></div>
+    <div class="e" id="e6" style="top:1200px"><div style="display:inline-block;background:#fff;border-radius:30px;padding:24px;border:4px solid var(--gold2)"><img src="a/qr.png" style="width:300px;height:300px;display:block;image-rendering:pixelated"></div></div>
+    <div class="e" id="e7" style="top:1600px;font-family:Lora;font-style:italic;font-weight:700;font-size:50px;line-height:1.3;color:var(--cream);text-shadow:0 4px 20px rgba(0,0,0,.7)">Vague de connaissances<br>sur votre canapé</div>
+  </div>
+  <div id="bar"></div>
+</div>
+<script src="timeline.js"></script>
+<script>
+const $ = id => document.getElementById(id), W = 1080, H = 1920, TOTAL = TL.total, SC = TL.scenes;
+const cl = x => Math.max(0, Math.min(1, x)), lerp = (a, b, p) => a + (b - a) * p;
+const eo = x => 1 - Math.pow(1 - cl(x), 3), eio = x => { x = cl(x); return x < .5 ? 4*x*x*x : 1 - Math.pow(-2*x + 2, 3) / 2; };
+const back = x => { x = cl(x); const c = 1.6, c3 = c + 1; return 1 + c3*Math.pow(x - 1, 3) + c*Math.pow(x - 1, 2); };
+function K(t, kf) { if (t <= kf[0][0]) return kf[0][1]; for (let i = 1; i < kf.length; i++) if (t <= kf[i][0]) return lerp(kf[i-1][1], kf[i][1], eio((t - kf[i-1][0]) / (kf[i][0] - kf[i-1][0]))); return kf[kf.length - 1][1]; }
+const END = SC[10].audioStart + SC[10].audioDur + .6;
+const norm = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '');
+function WT(n, word, nth = 0) { const k = norm(word); let c = 0; for (const w of SC[n - 1].words) if (norm(w.w).startsWith(k)) { if (c++ === nth) return w.s; } return SC[n - 1].audioStart; }
+
+// ---------- WebGL : image + carte de profondeur => parallaxe 2,5D ----------
+const gl = $('gl').getContext('webgl', { preserveDrawingBuffer: true, premultipliedAlpha: false });
+const vs = `attribute vec2 p; varying vec2 uv; void main(){ uv = p * .5 + .5; uv.y = 1. - uv.y; gl_Position = vec4(p, 0., 1.); }`;
+const fs = `precision highp float; varying vec2 uv; uniform sampler2D col, dep; uniform vec2 cam, ctr; uniform float zoom, alpha, breath, bright, aspect;
+void main(){
+  vec2 u = ctr + (uv - ctr) / zoom; u.y = .5 + (u.y - .5) * aspect;
+  vec2 s = u; float d = 0.;
+  for (int i = 0; i < 5; i++) { d = texture2D(dep, s).r; s = u - cam * (d - .45); }
+  float fg = smoothstep(.45, .8, d); s.y += breath * fg; s.x += breath * .3 * fg;
+  vec3 c = texture2D(col, clamp(s, .001, .999)).rgb * bright;
+  gl_FragColor = vec4(c, alpha); }`;
+function sh(type, src) { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw gl.getShaderInfoLog(s); return s; }
+const prog = gl.createProgram(); gl.attachShader(prog, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(prog); gl.useProgram(prog);
+const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+const loc = gl.getAttribLocation(prog, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+const U = n => gl.getUniformLocation(prog, n); gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+function tex(img) { const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); return t; }
+const IMG = [], DEP = [];
+// mouvement de caméra de chaque plan (p : progression 0→1 dans le plan, t : temps absolu)
+const CAM = [
+  p => ({ z: lerp(1.04, 1.16, eio(p)), c: [.55, .52], cam: [lerp(-.03, .03, p), -.012] }),                                  // 1 avancée
+  (p, t) => ({ z: 1.07, c: [.5, .4], cam: [Math.sin(t * .7) * .008, -.006] }),                                              // 2 fixe
+  p => ({ z: lerp(1.03, 1.42, eio(p * 1.15)), c: [.52, .3], cam: [.0, lerp(0, -.02, p)] }),                                 // 3 zoom visage
+  p => ({ z: lerp(1.2, 1.03, eio(p)), c: [.5, .52], cam: [lerp(.02, -.02, p), -.01] }),                                     // 4 recul
+  p => ({ z: 1.08, c: [.5, .55], cam: [lerp(.03, -.025, p), -.008] }),                                                     // 5 latéral doux
+  (p, t) => ({ z: lerp(1.05, 1.1, p), c: [.5, .42], cam: [Math.sin(t * .6) * .007, -.006] }),                               // 6 gros plan
+  (p, t) => ({ z: 1.06, c: [.45, .42], cam: [Math.sin(t * .7) * .008, -.006] }),                                           // 7 fixe
+  p => ({ z: lerp(1.03, 1.18, eio(p)), c: [.62, .55], cam: [lerp(-.02, .015, p), -.01] }),                                  // 8 avancée tablette
+  (p, t) => ({ z: 1.06, c: [.42, .45], cam: [Math.sin(t * .7) * .008, -.006] }),                                           // 9 fixe
+  p => ({ z: lerp(1.04, 1.09, p), c: [.5, .55], cam: [lerp(.012, -.012, p), -.006] }),                                     // 10 fixe
+  p => ({ z: lerp(1.04, 1.12, eio(p)), c: [.5, .42], cam: [lerp(-.015, .015, p), -.006] }),                                 // 11 gros plan
+];
+function drawPlate(i, t, alpha, bright = 1) { const sc = SC[i], p = cl((t - sc.start) / (Math.max(sc.end, i === 10 ? END : sc.end) - sc.start)), c = CAM[i](p, t);
+  gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, IMG[i]); gl.uniform1i(U('col'), 0);
+  gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, DEP[i]); gl.uniform1i(U('dep'), 1);
+  gl.uniform2f(U('cam'), c.cam[0], c.cam[1]); gl.uniform2f(U('ctr'), c.c[0], c.c[1]); gl.uniform1f(U('zoom'), c.z); gl.uniform1f(U('alpha'), alpha);
+  gl.uniform1f(U('breath'), Math.sin(t * 2.1 + i) * .0016); gl.uniform1f(U('bright'), bright); gl.uniform1f(U('aspect'), (1080 / 1934) / (W / H));
+  gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); }
+
+// ---------- effets 2D : poussière dorée, rayons, flash ----------
+const fx = $('fx').getContext('2d');
+function rng(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const R = rng(21), DUST = Array.from({ length: 120 }, () => ({ x: R() * W, y: R() * H, z: .3 + R() * .9, s: .8 + R() * 2.6, ph: R() * 6.3 }));
+function glow(x, y, r, a, c) { if (a <= .003) return; const g = fx.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, `rgba(${c},${a})`); g.addColorStop(1, `rgba(${c},0)`); fx.fillStyle = g; fx.beginPath(); fx.arc(x, y, r, 0, 6.283); fx.fill(); }
+
+// ---------- bulles ----------
+const ui = $('ui');
+// [type, qui, position {x,y,w}, queue {x,y} (pointe), ]
+const BUB = [
+  { k: 'b', who: 'Y', box: [110, 230, 860], tail: [700, 760] },
+  { k: 'b', who: 'B', box: [90, 1400, 900], tail: [560, 1120] },
+  { k: 'b', who: 'Y', box: [90, 140, 900], tail: [660, 390] },
+  { k: 'b', who: 'B', box: [80, 200, 920], tail: [400, 600] },
+  { k: 'o', who: 'B', top: 1520 },
+  { k: 'b', who: 'Y', box: [100, 1480, 880], tail: [600, 1230] },
+  { k: 'b', who: 'B', box: [90, 1420, 900], tail: [560, 1120] },
+  { k: 'o', who: 'B', top: 1490 },
+  { k: 'b', who: 'B', box: [160, 1480, 760], tail: [580, 1140] },
+  { k: 'b', who: 'Y', box: [90, 110, 900], tail: [560, 520] },
+  { k: 'b', who: 'B', box: [120, 1450, 840], tail: [560, 1230] },
+];
+const NAME = { Y: ['YACINE', 'var(--Y)'], B: ['BILAL', 'var(--B)'] };
+BUB.forEach((b, i) => { const el = document.createElement('div'), words = SC[i].words;
+  const html = words.map((w, j) => `<span class="w${/ALIF|ACADEMIE|oustaze|l'oustaze|Coran/i.test(w.w) ? ' k' : ''}" data-j="${j}">${w.w}</span>`).join('');
+  if (b.k === 'b') { el.className = 'bub'; el.style.left = b.box[0] + 'px'; el.style.top = b.box[1] + 'px'; el.style.width = b.box[2] + 'px';
+    el.innerHTML = `<span class="who" style="background:${NAME[b.who][1]}">${NAME[b.who][0]}</span>${html}<svg class="tail"></svg>`; }
+  else { el.className = 'off'; el.style.top = b.top + 'px'; el.innerHTML = `<span class="who">BILAL · VOIX</span>${html}`; }
+  ui.appendChild(el); b.el = el; });
+function placeTails() { BUB.forEach(b => { if (b.k !== 'b') return; const el = b.el, r = { left: el.offsetLeft, top: el.offsetTop, width: el.offsetWidth, height: el.offsetHeight }; r.right = r.left + r.width; r.bottom = r.top + r.height; const s = el.querySelector('svg.tail');
+  const up = b.tail[1] < r.top; const bx = Math.min(Math.max(b.tail[0], r.left + 90), r.right - 90), by = up ? r.top + 5 : r.bottom - 5;
+  const tx = b.tail[0] - r.left, ty = b.tail[1] - r.top, ax = bx - r.left, ay = by - r.top;
+  s.style.left = '0px'; s.style.top = '0px'; s.style.width = r.width + 'px'; s.style.height = r.height + 'px';
+  s.innerHTML = `<path d="M${ax - 34},${ay} Q${(ax + tx) / 2},${(ay + ty) / 2} ${tx},${ty} Q${(ax + tx) / 2 + 20},${(ay + ty) / 2} ${ax + 34},${ay} Z" fill="#fffdf7" stroke="#2a1d10" stroke-width="5" stroke-linejoin="round"/><rect x="${ax - 40}" y="${up ? ay - 2 : ay - 10}" width="80" height="12" fill="#fffdf7"/>`; }); }
+// pastilles d'information
+const CHIPS = [];
+function chip(scene, text, x, y, word, cls = '') { const el = document.createElement('div'); el.className = 'chip ' + cls; el.textContent = text; el.style.left = x + 'px'; el.style.top = y + 'px'; ui.appendChild(el); CHIPS.push({ el, scene, word }); }
+
+function render(t) {
+  // plaque courante + fondu enchaîné (0,5 s)
+  gl.viewport(0, 0, W, H); gl.clearColor(0, 0, 0, 1); gl.clear(gl.COLOR_BUFFER_BIT);
+  const XF = .45, tc = t + XF; let cur = SC.findIndex(s => tc >= s.start && tc < s.end); if (cur < 0) cur = 10;
+  const prevA = cur > 0 ? cl((SC[cur].start - t) / XF) : 0;
+  const endA = cl((t - END) / .8), dim = 1 - .55 * endA;
+  if (prevA > 0) drawPlate(cur - 1, t, 1, dim);
+  drawPlate(cur, t, prevA > 0 ? 1 - prevA : 1, dim);
+  // effets
+  fx.clearRect(0, 0, W, H); const inside = cur === 4 || cur === 7;
+  DUST.forEach(d => { const y = ((d.y - t * 16 * d.z) % H + H) % H, x = d.x + Math.sin(t * .6 + d.ph) * 18 * d.z;
+    fx.fillStyle = `rgba(255,226,160,${(inside ? .35 : .55) * d.z * (.4 + .6 * Math.sin(t * 2 + d.ph))})`; fx.beginPath(); fx.arc(x, y, d.s * d.z, 0, 6.283); fx.fill(); });
+  glow(inside ? 980 : 820, inside ? 560 : 260, 700, .18 + .05 * Math.sin(t * .8), '255,200,120');
+  // flash de lumière à chaque coupe
+  const cutDist = Math.min(...SC.slice(1).map(s => Math.abs(t - s.start + .22))); const fl = cl(1 - cutDist / .35) * .22;
+  if (fl > 0) { const g = fx.createLinearGradient(0, 0, W, H); g.addColorStop(0, `rgba(255,220,160,${fl})`); g.addColorStop(1, `rgba(255,170,90,${fl * .4})`); fx.fillStyle = g; fx.fillRect(0, 0, W, H); }
+  // vignette
+  const vg = fx.createRadialGradient(W / 2, H / 2, 600, W / 2, H / 2, 1250); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,.35)'); fx.fillStyle = vg; fx.fillRect(0, 0, W, H);
+  // bulles + mots
+  BUB.forEach((b, i) => { const sc = SC[i], a0 = sc.audioStart - .35, a1 = sc.audioStart + sc.audioDur + .5;
+    const op = Math.min(cl((t - a0) / .3), cl((Math.min(a1, sc.end - .5) - t) / .25)); b.el.style.opacity = op;
+    b.el.style.transform = `scale(${lerp(.6, 1, back((t - a0) / .45))})`; b.el.style.transformOrigin = b.k === 'b' && b.tail[1] < b.box[1] ? '50% 0%' : '50% 100%';
+    if (op > 0) b.el.querySelectorAll('.w').forEach(w => w.classList.toggle('on', t >= sc.words[+w.dataset.j].s - .05)); });
+  CHIPS.forEach(c => { const a = WT(c.scene, c.word) - .1, sc = SC[c.scene - 1]; const op = Math.min(cl((t - a) / .25), cl((sc.end - .5 - t) / .25));
+    c.el.style.opacity = op; c.el.style.transform = `scale(${lerp(.3, 1, back((t - a) / .45))}) rotate(${(1 - eo((t - a) / .45)) * -8}deg)`; });
+  // logo ALIF quand il est cité (scène 4)
+  { const a = WT(4, 'alif') - .15, op = Math.min(cl((t - a) / .3), cl((SC[3].end - .5 - t) / .25)); $('logoPop').style.opacity = op;
+    $('logoPop').style.transform = `scale(${lerp(.2, 1, back((t - a) / .6))}) rotate(${(1 - eo((t - a) / .6)) * 25}deg)`; }
+  // numéro dicté (scène 11)
+  { const sc = SC[10], op = Math.min(cl((t - sc.audioStart + .2) / .3), cl((END + .2 - t) / .4)); $('num').style.opacity = op;
+    const ts = [WT(11, 'soixante'), WT(11, 'cent'), WT(11, 'zero'), WT(11, 'zero', 1)];
+    [...$('num').children].forEach((s, k) => { const p = (t - ts[k] + .05) / .4; s.style.opacity = cl(p * 2); s.style.transform = `translateY(${(1 - back(p)) * -60}px) scale(${lerp(.4, 1, back(p))})`; }); }
+  // écran final
+  $('end').style.opacity = endA; [['e1', 0], ['e2', .3], ['e3', .6], ['e4', .9], ['e5', 1.3], ['e6', 1.7], ['e7', 2.1]].forEach(([id, d]) => {
+    const q = eo((t - END - d) / .6), el = $(id); el.style.opacity = q; el.style.transform = `translateY(${(1 - q) * 30}px)`; });
+  $('bar').style.width = cl(t / TOTAL) * 1080 + 'px';
+  if (t < .6) { fx.fillStyle = `rgba(0,0,0,${1 - t / .6})`; fx.fillRect(0, 0, W, H); }
+}
+const load = s => new Promise(r => { const i = new Image(); i.onload = () => r(i); i.src = s; });
+window.render = render;
+window.ready = Promise.all([...Array.from({ length: 11 }, (_, i) => load(`img/c${i + 1}.jpg`)), ...Array.from({ length: 11 }, (_, i) => load(`img/d${i + 1}.png`)),
+  ...['600 40px Pop', '700 40px Pop', '800 40px Pop', '900 40px Pop', '700 40px Lora', 'italic 700 40px Lora'].map(f => document.fonts.load(f, 'Aaé'))])
+  .then(imgs => { for (let i = 0; i < 11; i++) { IMG[i] = tex(imgs[i]); DEP[i] = tex(imgs[11 + i]); }
+    chip(7, '100 % individuel', 230, 250, 'cent', 'g'); chip(7, 'À la maison', 300, 360, 'maison');
+    chip(8, 'En ligne · partout', 220, 160, 'ligne', 'g'); chip(8, 'Oustaze ou enseignante', 200, 270, 'choisis');
+    chip(9, 'Lecture', 520, 170, 'lecture', 'g'); chip(9, 'Coran', 600, 290, 'coran'); chip(9, 'Invocations', 470, 410, 'invocations', 'g');
+    chip(5, 'Jusqu\'à An-Naba\'', 230, 150, 'sourates', 'g'); chip(5, 'Invocations du quotidien', 160, 270, 'invocations');
+    render(0); placeTails(); });
+</script>
+</body>
+</html>
