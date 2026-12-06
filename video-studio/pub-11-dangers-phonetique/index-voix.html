@@ -95,7 +95,7 @@ canvas{position:absolute;inset:0}
   <div id="bar"></div>
 </div>
 <script>
-const $ = id => document.getElementById(id), ctx = $('c').getContext('2d'), W = 1080, H = 1920, TOTAL = 56;
+const $ = id => document.getElementById(id), ctx = $('c').getContext('2d'), W = 1080, H = 1920, TOTAL = 63.5;
 const cl = x => Math.max(0, Math.min(1, x)), lerp = (a, b, p) => a + (b - a) * p;
 const eo = x => 1 - Math.pow(1 - cl(x), 3), eio = x => { x = cl(x); return x < .5 ? 4*x*x*x : 1 - Math.pow(-2*x + 2, 3) / 2; };
 const back = x => { x = cl(x); const c = 1.5, c3 = c + 1; return 1 + c3*Math.pow(x - 1, 3) + c*Math.pow(x - 1, 2); };
@@ -106,9 +106,9 @@ function vis(id, t, a, b, o = {}) { const el = $(id), d = o.d ?? .6, pin = (o.ea
 function rng(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 const R = rng(12);
 const P = [2.3, 5.6, 9.6, 12.9, 16.9, 20.2, 24.2, 27.5, 31.5, 34.8, 38.8, 42.1, 46.1, 49.4, 53.4];
-const S = { a: 0, b: 4.6, c: 16.2, d: 22.5, e: 30.2, f: 36.1, g: 40.4, h: 49.1 };
+const S = { a: 0, b: 5.4, c: 18.9, d: 25.9, e: 34.9, f: 41.6, g: 46.5, h: 56.4 };
 // minutage calé sur la voix off enregistrée (cartes : [début section, carte 1, carte 2, ≠, phrase])
-const PAIRS = [[16.2, 18.6, 20.6, 21.0, 21.7], [22.5, 22.6, 24.9, 25.3, 27.0], [30.2, 30.3, 31.8, 32.2, 33.4]];
+const PAIRS = [[18.9, 21.4, 23.7, 24.1, 24.9], [25.9, 26.1, 29.3, 29.8, 31.1], [34.9, 35.0, 36.7, 37.1, 38.5]];
 // fond : motif d'étoiles + lettres latines qui flottent (danger) puis lettres arabes (solution)
 const LAT = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', ARB = 'ابتثجحخدذرزسشصضطظعغفقكلمنهوي';
 const FLOAT = Array.from({ length: 34 }, () => ({ x: R() * W, y: R() * H, s: 50 + R() * 110, vy: 10 + R() * 20, a: .04 + R() * .07, i: Math.floor(R() * 26), ph: R() * 6.3 }));
@@ -124,7 +124,7 @@ function bg(t) {
   ctx.restore();
   DUST.forEach(d => { const y = ((d.y - t * 18 * d.z) % H + H) % H; ctx.fillStyle = `rgba(255,224,150,${.5 * d.z * (.45 + .55 * Math.sin(t * 2 + d.ph))})`; ctx.beginPath(); ctx.arc(d.x + Math.sin(t * .6 + d.ph) * 14, y, d.s * d.z, 0, 6.283); ctx.fill(); });
   // flash rouge sur « Attention »
-  const fl = K(t, [[2.0, 0], [2.3, .35], [3.2, 0]]); if (fl > 0) { ctx.fillStyle = `rgba(255,80,60,${fl})`; ctx.fillRect(0, 0, W, H); }
+  const fl = K(t, [[1.9, 0], [2.15, .35], [3.0, 0]]); if (fl > 0) { ctx.fillStyle = `rgba(255,80,60,${fl})`; ctx.fillRect(0, 0, W, H); }
   const vg = ctx.createRadialGradient(W / 2, H / 2, 450, W / 2, H / 2, 1250); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,.55)'); ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
 }
 // danger 3 : une béquille / barre de progression bloquée
@@ -145,10 +145,10 @@ function stuck(t, a) { if (a <= 0) return; ctx.save(); ctx.globalAlpha = a; cons
 
 function render(t) {
   bg(t); stuck(t, Math.min(cl((t - S.f) / .5), cl((S.g + .3 - t) / .4)));
-  vis('a1', t, .4, S.b, { blur: 8, d: .8 }); vis('a2', t, 1.7, S.b, { y: 0, s: 1.15, d: .4 }); vis('a3', t, 2.85, S.b, { y: 20 });
+  vis('a1', t, .4, S.b, { blur: 8, d: .8 }); vis('a2', t, 2.0, S.b, { y: 0, s: 1.15, d: .4 }); vis('a3', t, 3.25, S.b, { y: 20 });
   vis('b0', t, S.b + .1, S.c, { y: 20 }); vis('b1', t, S.b + .2, S.c);
-  [['m1', 7.6], ['m2', 10.9], ['m3', 12.9]].forEach(([id, a]) => vis(id, t, a, S.c, { y: 30, disp: 'flex' }));
-  vis('b2', t, 14.1, S.c, { blur: 8 });
+  [['m1', 8.9], ['m2', 12.6], ['m3', 14.8]].forEach(([id, a]) => vis(id, t, a, S.c, { y: 30, disp: 'flex' }));
+  vis('b2', t, 16.4, S.c, { blur: 8 });
   vis('ek', t, S.c + .1, S.f, { y: 20 });
   [['p1', S.c, S.d, 0], ['p2', S.d, S.e, 1], ['p3', S.e, S.f, 2]].forEach(([id, a0, b, k]) => { const [, c1, c2] = PAIRS[k], a = c1 - .2;
     vis(id, t, a + .2, b, { y: 0, s: .8, disp: 'flex' }); const cards = $(id).children;
@@ -156,11 +156,11 @@ function render(t) {
   ['ne'].forEach(() => { const k = [[S.c, S.d], [S.d, S.e], [S.e, S.f]].findIndex(([a, b]) => t >= a && t < b + .4); const el = $('ne');
     if (k >= 0) { const b = [S.d, S.e, S.f][k], n = PAIRS[k][3]; el.style.opacity = Math.min(cl((t - n) / .3), cl((b - t) / .4)); el.style.transform = `scale(${lerp(1.4, 1, back((t - n) / .5))})`; } else el.style.opacity = 0; });
   vis('e1', t, PAIRS[0][4], S.d, { blur: 8 }); vis('e2', t, PAIRS[1][4], S.e, { blur: 8 }); vis('e3', t, PAIRS[2][4], S.f, { blur: 8 });
-  vis('f0', t, S.f + .1, S.g, { y: 20 }); vis('f1', t, S.f + .2, S.g); vis('f2', t, 37.8, S.g, { blur: 8 });
-  vis('g0', t, S.g + .1, S.h, { y: 20 }); vis('g1', t, S.g + .2, S.h); vis('g2', t, 42.5, S.h, { y: 0, s: .6, ease: back, blur: 8 }); vis('g3', t, 43.4, S.h); vis('g4', t, 45.6, S.h, { y: 0, s: .6, ease: back });
+  vis('f0', t, S.f + .1, S.g, { y: 20 }); vis('f1', t, S.f + .2, S.g); vis('f2', t, 43.5, S.g, { blur: 8 });
+  vis('g0', t, S.g + .1, S.h, { y: 20 }); vis('g1', t, S.g + .2, S.h); vis('g2', t, 48.9, S.h, { y: 0, s: .6, ease: back, blur: 8 }); vis('g3', t, 50.0, S.h); vis('g4', t, 52.4, S.h, { y: 0, s: .6, ease: back });
   vis('h1', t, S.h + .1, null, { y: 0, s: .5, ease: back, d: .9 }); vis('h2', t, S.h + .4, null); vis('h3', t, S.h + .9, null, { y: 0, s: .6, ease: back });
   vis('h4', t, S.h + 1.3, null, { y: 0, s: .6, ease: back }); const num = '+221 78 145 09 09', n = Math.floor(cl((t - S.h - 1.5) / 1.3) * num.length); $('num').textContent = num.slice(0, Math.max(n, 1));
-  vis('h5', t, P[14] - .5, null, { y: 60 }); vis('h6', t, P[14] + .4, null, { blur: 8 });
+  vis('h5', t, S.h + 3.0, null, { y: 60 }); vis('h6', t, S.h + 3.9, null, { blur: 8 });
   $('bar').style.width = cl(t / TOTAL) * 1080 + 'px';
   const fade = K(t, [[0, 1], [.5, 0]]); if (fade > 0) { ctx.fillStyle = `rgba(0,0,0,${fade})`; ctx.fillRect(0, 0, W, H); }
 }
