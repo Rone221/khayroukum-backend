@@ -1,5 +1,9 @@
 # Studio vidéo ALIF ACADEMIE
 
+> **Installation automatique** : dans l'environnement cloud « khayroukum-backend », un script d'installation met en place
+> tous les outils et modèles dans `/opt/videostudio` au démarrage de chaque session (voir `CLAUDE.md` à la racine).
+> Modèle de voix : `PIPER_MODEL=/opt/videostudio/models/piper/fr_FR-tom-medium.onnx`.
+
 Sources des publicités vidéo d'ALIF ACADEMIE (format vertical 1080×1920, 30 i/s).
 Les vidéos finies sont dans `../videos-test/`.
 
